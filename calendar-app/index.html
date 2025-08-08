@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="left-controls">
+        <button id="prevMonthBtn" aria-label="Previous month" title="Previous month">◀</button>
+        <button id="todayBtn" aria-label="Go to today" title="Go to today">Today</button>
+        <button id="nextMonthBtn" aria-label="Next month" title="Next month">▶</button>
+      </div>
+      <h1 id="currentMonthLabel" class="month-label" aria-live="polite"></h1>
+      <div class="right-controls">
+        <input id="searchInput" type="search" placeholder="Search events…" aria-label="Search events" />
+        <button id="exportIcsBtn" title="Export .ics">Export</button>
+      </div>
+    </header>
+
+    <main class="calendar-container">
+      <div class="weekday-row" aria-hidden="true">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div id="daysGrid" class="days-grid" role="grid" aria-label="Calendar"></div>
+    </main>
+
+    <dialog id="eventDialog">
+      <form method="dialog" id="eventForm" class="event-form">
+        <header class="dialog-header">
+          <h2 id="dialogTitle">Add event</h2>
+          <button type="button" id="closeDialogBtn" aria-label="Close">✕</button>
+        </header>
+
+        <div class="form-row">
+          <label>Date
+            <input id="eventDate" name="date" type="date" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Title
+            <input id="eventTitle" name="title" type="text" placeholder="Event title" required />
+          </label>
+        </div>
+
+        <div class="form-row two-col">
+          <label>Start
+            <input id="eventStart" name="start" type="time" />
+          </label>
+          <label>End
+            <input id="eventEnd" name="end" type="time" />
+          </label>
+        </div>
+
+        <menu class="dialog-actions">
+          <button type="reset" id="deleteEventBtn" class="danger" hidden>Delete</button>
+          <div class="spacer"></div>
+          <button type="button" id="cancelBtn">Cancel</button>
+          <button type="submit" id="saveBtn" class="primary">Save</button>
+        </menu>
+
+        <input type="hidden" id="eventId" />
+      </form>
+    </dialog>
+
+    <footer class="app-footer">
+      <div>Keyboard: ←/→ month, T today, / focus search</div>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
